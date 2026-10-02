@@ -1,66 +1,33 @@
-"use client";
-
-import { Typography } from "@material-tailwind/react";
 import Image from "next/image";
 
-function Hero() {
+export default function Hero() {
   return (
-    <header className="bg-white p-8">
-      <div className="container mx-auto grid h-full gap-10 min-h-[60vh] w-full grid-cols-1 items-center lg:grid-cols-2">
-        <div className="row-start-2 lg:row-auto">
-          <Typography
-            variant="h1"
-            style={{ color: "#CB997E" }}
-            className="mb-4 lg:text-5xl !leading-tight text-3xl"
-            aria-label="Mysa centro massaggi ronchi dei legionari"
-            placeholder={undefined}
-            onPointerEnterCapture={undefined}
-            onPointerLeaveCapture={undefined}
-            onResize={undefined}
-            onResizeCapture={undefined}
-          >
-            Mysa
-          </Typography>
-          <Typography
-            variant="lead"
-            className="mb-4 !text-gray-500"
-            placeholder={undefined}
-            onPointerEnterCapture={undefined}
-            onPointerLeaveCapture={undefined}
-            onResize={undefined}
-            onResizeCapture={undefined}
-          >
-            Il termine Mysa ha origini svedesi e racchiude un profondo senso di
-            benessere e comfort. Significa &quot;rilassarsi&quot; e
-            &quot;godersi un momento di tranquillità&quot;, un invito a
-            rallentare, riconnettersi con se stessi e ritrovare equilibrio.
-          </Typography>
-          <Typography
-            variant="lead"
-            className="italic mb-4 !text-gray-500"
-            placeholder={undefined}
-            onPointerEnterCapture={undefined}
-            onPointerLeaveCapture={undefined}
-            onResize={undefined}
-            onResizeCapture={undefined}
-          >
-            &quot;Il massaggio si fa con le mani, con la mente e con il cuore,
-            dando il meglio di se stessi agli altri.&quot;
-          </Typography>
+    <header className="hero" id="inizio">
+      <div className="site-shell hero__inner">
+        <div className="hero__copy">
+          <h1>Mysa. Il tempo di <em>stare bene.</em></h1>
+          <p className="hero__intro">
+            Un invito a rallentare, riconnettersi con se stessi e ritrovare
+            equilibrio. A Ronchi dei Legionari, ogni massaggio è un momento da
+            dedicare a te.
+          </p>
+          <div className="hero__actions">
+            <a className="button button--primary" href="#trattamenti">Esplora i massaggi <span aria-hidden="true">↗</span></a>
+            <a className="text-link" href="#chi-sono">Conosci Susanna <span aria-hidden="true">↓</span></a>
+          </div>
         </div>
-        <Image
-          width={1024}
-          height={1024}
-          style={{
-            objectPosition: "top",
-          }}
-          alt="team work"
-          src="/image/hero.png"
-          className="h-[30rem] w-[30rem] w-full rounded-xl object-cover ml-auto"
-        />
+        <figure className="hero__visual">
+          <Image
+            src="/image/hero.png"
+            alt="Susanna Miotti, massaggiatrice di Mysa"
+            fill
+            priority
+            sizes="(max-width: 767px) 100vw, 50vw"
+            className="hero__photo"
+          />
+          <figcaption className="hero__caption">Susanna Miotti · Mysa Massaggi</figcaption>
+        </figure>
       </div>
     </header>
   );
 }
-
-export default Hero;

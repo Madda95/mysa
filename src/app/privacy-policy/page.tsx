@@ -1,10 +1,18 @@
-"use client";
+import { Footer, Navbar } from "@/components";
+import type { ReactNode } from "react";
 
-import { Typography } from "@material-tailwind/react";
+function Typography({ variant, className, children }: { variant?: "h1" | "h3"; className?: string; children: ReactNode; [key: string]: unknown }) {
+  if (variant === "h1") return <h1 className={className}>{children}</h1>;
+  if (variant === "h3") return <h3 className={className}>{children}</h3>;
+  return <p className={className}>{children}</p>;
+}
 
 export default function PrivacyPolicy() {
   return (
-    <div className="container mx-auto px-4 py-12 max-w-4xl">
+    <>
+    <Navbar />
+    <main className="legal-page site-shell">
+    <div className="max-w-4xl mx-auto">
       <Typography
         variant="h1"
         className="mb-8 text-[#CB997E]"
@@ -249,5 +257,8 @@ export default function PrivacyPolicy() {
         </section>
       </div>
     </div>
+    </main>
+    <Footer />
+    </>
   );
 }

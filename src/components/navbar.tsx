@@ -1,75 +1,37 @@
-import {
-  Button,
-  Navbar as MTNavbar,
-  Typography,
-} from "@material-tailwind/react";
 import Image from "next/image";
-import React from "react";
+import Link from "next/link";
 
-interface NavItemProps {
-  children: React.ReactNode;
-  href?: string;
-}
-
-function NavItem({ children, href }: NavItemProps) {
-  return (
-    <li>
-      <Typography
-        as="a"
-        href={href || "#"}
-        target={href ? "_blank" : "_self"}
-        variant="paragraph"
-        color="gray"
-        className="flex items-center gap-2 font-medium text-gray-900"
-        placeholder={undefined}
-        onPointerEnterCapture={undefined}
-        onPointerLeaveCapture={undefined}
-      >
-        {children}
-      </Typography>
-    </li>
-  );
-}
+const links = [
+  { href: "/#chi-sono", label: "Chi sono" },
+  { href: "/#trattamenti", label: "Massaggi" },
+  { href: "/#dove-siamo", label: "Dove siamo" },
+];
 
 export function Navbar() {
-  const [open, setOpen] = React.useState(false);
-
-  const handleOpen = () => setOpen((cur) => !cur);
-
-  React.useEffect(() => {
-    window.addEventListener(
-      "resize",
-      () => window.innerWidth >= 960 && setOpen(false)
-    );
-  }, []);
-
   return (
-    <MTNavbar
-      shadow={false}
-      fullWidth
-      className="border-0 sticky top-0 z-50 px-8 py-0"
-      onPointerEnterCapture={undefined}
-      onPointerLeaveCapture={undefined}
-      placeholder={undefined}
-    >
-      <div className="container flex items-center justify-between min-w-full">
-        <div className="flex items-center space-between">
-          <Image
-            src={`/image/logo.svg`}
-            width={128}
-            height={128}
-            alt={"Logo Mysa massaggi Ronchi dei Legionari"}
-          />
+    <nav className="site-nav" aria-label="Navigazione principale">
+      <div className="site-shell site-nav__inner">
+        <Link className="site-nav__brand" href="/" aria-label="Mysa Massaggi, torna all'inizio">
+          <span className="site-nav__mark" aria-hidden="true"><Image src="/image/logo.svg" width={135} height={135} alt="" priority /></span>
+          <span>Mysa<span>.</span></span>
+        </Link>
+
+        <div className="site-nav__desktop-links">
+          {links.map((link) => <a key={link.href} href={link.href}>{link.label}</a>)}
         </div>
-        <Button
-          onClick={() => (window.location.href = "tel:+393392935151")}
-          onPointerEnterCapture={undefined}
-          onPointerLeaveCapture={undefined}
-          placeholder={undefined}
-        >
-          Chiama ora
-        </Button>
+
+        <div className="site-nav__actions">
+          <a className="site-nav__call" href="tel:+393392935151">Chiama ora <span aria-hidden="true">↗</span></a>
+          <details className="site-nav__mobile-menu">
+            <summary>Menu<span className="site-nav__menu-icon" aria-hidden="true" /></summary>
+            <div className="site-nav__dropdown">
+              {links.map((link) => <a key={link.href} href={link.href}>{link.label}<span aria-hidden="true">↗</span></a>)}
+            </div>
+          </details>
+        </div>
       </div>
-    </MTNavbar>
+    </nav>
   );
 }
+
+export default Navbar;

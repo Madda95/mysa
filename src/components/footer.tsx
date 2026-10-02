@@ -1,39 +1,20 @@
-import { Typography } from "@material-tailwind/react";
 import Link from "next/link";
-
-const CURRENT_YEAR = new Date().getFullYear();
+import Image from "next/image";
 
 export function Footer() {
   return (
-    <footer className="mt-10 px-8 pt-20">
-      <div className="container mx-auto">
-        <div className="mt-16 flex flex-wrap items-center justify-between gap-y-4 border-t border-gray-200 py-6">
-          <div className="flex flex-col gap-1">
-            <Typography
-              className="text-center font-normal !text-gray-700"
-              placeholder={undefined}
-              onPointerEnterCapture={undefined}
-              onPointerLeaveCapture={undefined}
-            >
-              © {CURRENT_YEAR} Mysa Massaggi
-            </Typography>
-            <Typography
-              className="text-sm !text-gray-500"
-              placeholder={undefined}
-              onPointerEnterCapture={undefined}
-              onPointerLeaveCapture={undefined}
-            >
-              P.IVA: 01278190317
-            </Typography>
-          </div>
-          <div className="flex gap-6">
-            <Link
-              href="/privacy-policy"
-              className="text-gray-600 hover:text-[#CB997E] transition-colors"
-            >
-              Privacy Policy
-            </Link>
-          </div>
+    <footer className="site-footer">
+      <div className="site-shell site-footer__inner">
+        <div>
+          <Link href="/" className="site-footer__brand" aria-label="Mysa Massaggi, torna all'inizio">
+            <Image src="/image/logo.svg" alt="Mysa Massaggi Professionali" width={170} height={170} />
+          </Link>
+          <p>Un momento per ritrovare equilibrio.</p>
+        </div>
+        <div className="site-footer__details">
+          <span>© {new Date().getFullYear()} Mysa Massaggi</span>
+          <span>P.IVA 01278190317</span>
+          <Link href="/privacy-policy">Privacy Policy</Link>
         </div>
       </div>
     </footer>

@@ -1,14 +1,7 @@
 /* eslint-disable @next/next/next-script-for-ga */
 import { Layout } from "@/components";
-import type { Metadata } from "next";
-import { Roboto } from "next/font/google";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
-
-const roboto = Roboto({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "700", "900"],
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: "Mysa Massaggi | Ronchi dei Legionari",
@@ -72,11 +65,12 @@ export const metadata: Metadata = {
     apple: "/apple-touch-icon.png",
   },
   manifest: "/site.webmanifest",
-  viewport: {
-    width: "device-width",
-    initialScale: 1,
-    maximumScale: 1,
-  },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
   themeColor: "#CB997E",
 };
 
@@ -89,12 +83,6 @@ export default function RootLayout({
     <html lang="it" suppressHydrationWarning>
       <head>
         <link rel="shortcut icon" href="/image/logo.svg" type="image/png" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
         <meta name="format-detection" content="telephone=no" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -104,7 +92,7 @@ export default function RootLayout({
         <meta name="msapplication-TileColor" content="#CB997E" />
         <meta name="theme-color" content="#CB997E" />
       </head>
-      <body className={roboto.className}>
+      <body>
         <Layout>{children}</Layout>
       </body>
     </html>

@@ -1,12 +1,21 @@
 "use client";
 
+import { MapEmbed } from "@/components/MapEmbed";
 import { MassageDetail } from "@/components/MassageDetail";
-import { massaggi } from "@/const";
+import { contatti, DISCLAIMER_BENESSERE, massaggi, type Massaggio } from "@/const";
 import Image from "next/image";
+import type { MouseEvent } from "react";
 import { useState } from "react";
 
 export default function Projects() {
-  const [selected, setSelected] = useState<(typeof massaggi)[number] | null>(null);
+  const [selected, setSelected] = useState<Massaggio | null>(null);
+
+  function openDetail(event: MouseEvent<HTMLAnchorElement>, massaggio: Massaggio) {
+    // Ctrl/Cmd/middle click keep the normal link behaviour (open the page in a new tab).
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    setSelected(massaggio);
+  }
 
   return (
     <>
@@ -18,17 +27,16 @@ export default function Projects() {
           </div>
           <div className="treatments-grid">
             {massaggi.map((massaggio) => (
-              <button
+              <a
                 className="treatment"
-                key={massaggio.id}
-                type="button"
-                onClick={() => setSelected(massaggio)}
+                key={massaggio.slug}
+                href={`/massaggi/${massaggio.slug}`}
+                onClick={(event) => openDetail(event, massaggio)}
                 aria-haspopup="dialog"
-                aria-label={`Scopri di più: ${massaggio.titolo}`}
               >
-                <span className="treatment__image">
+                <span className={`treatment__image${massaggio.images.length ? "" : " treatment__image--placeholder"}`}>
                   <Image
-                    src={massaggio.previewImage[0]}
+                    src={massaggio.images[0] ?? "/image/mark.png"}
                     alt=""
                     fill
                     sizes="(max-width: 639px) 35vw, (max-width: 1023px) 45vw, 30vw"
@@ -39,9 +47,10 @@ export default function Projects() {
                   <span className="treatment__description">{massaggio.descrizioneLite}</span>
                   <span className="treatment__action">Scopri il trattamento <span aria-hidden="true">↗</span></span>
                 </span>
-              </button>
+              </a>
             ))}
           </div>
+          <p className="wellness-note">{DISCLAIMER_BENESSERE}</p>
         </div>
       </section>
 
@@ -50,28 +59,21 @@ export default function Projects() {
           <div className="visit-section__copy">
             <h2>Vieni a trovarmi.</h2>
             <p>Ti aspetto a Ronchi dei Legionari per un momento dedicato al tuo benessere.</p>
-            <address>Via Rima, 21<br />Ronchi dei Legionari (GO)</address>
-            <a className="button button--primary" href="tel:+393392935151">Chiama il +39 339 2935151 <span aria-hidden="true">↗</span></a>
-            <a className="text-link" href="https://www.google.com/maps/search/?api=1&query=Mysa+Massaggi+Via+Rima+21+Ronchi+dei+Legionari" target="_blank" rel="noopener noreferrer">Apri le indicazioni <span aria-hidden="true">↗</span></a>
+            <address>
+              {contatti.via}<br />
+              {contatti.cap} {contatti.citta} ({contatti.provincia})
+            </address>
+            <a className="button button--primary" href={contatti.telefonoHref}>Chiama il {contatti.telefono} <span aria-hidden="true">↗</span></a>
+            <a className="text-link" href={`mailto:${contatti.email}`}>Scrivi a {contatti.email} <span aria-hidden="true">↗</span></a>
+            <a className="text-link" href={contatti.mapsUrl} target="_blank" rel="noopener noreferrer">Apri le indicazioni <span aria-hidden="true">↗</span></a>
           </div>
           <div className="visit-section__map">
-            <iframe
-              title="Mappa di Mysa Massaggi a Ronchi dei Legionari"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2780.2220914977356!2d13.498439776253285!3d45.82683570917006!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x477ba7d075088f55%3A0x8175f38457e86125!2sMysa%20massaggi!5e0!3m2!1sit!2sit!4v1747036841356!5m2!1sit!2sit"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
+            <MapEmbed />
           </div>
         </div>
       </section>
 
-      <MassageDetail
-        title={selected?.titolo ?? ""}
-        description={selected?.descrizione}
-        images={selected?.previewImage ?? []}
-        isOpen={selected !== null}
-        onClose={() => setSelected(null)}
-      />
+      <MassageDetail massaggio={selected} onClose={() => setSelected(null)} />
     </>
   );
 }

@@ -1,264 +1,107 @@
 import { Footer, Navbar } from "@/components";
-import type { ReactNode } from "react";
+import { contatti } from "@/const";
+import type { Metadata } from "next";
 
-function Typography({ variant, className, children }: { variant?: "h1" | "h3"; className?: string; children: ReactNode; [key: string]: unknown }) {
-  if (variant === "h1") return <h1 className={className}>{children}</h1>;
-  if (variant === "h3") return <h3 className={className}>{children}</h3>;
-  return <p className={className}>{children}</p>;
-}
+export const metadata: Metadata = {
+  title: "Privacy e cookie | Mysa Massaggi",
+  description: "Come Mysa Massaggi tratta i dati personali e usa i cookie su questo sito.",
+  alternates: { canonical: "/privacy-policy" },
+};
+
+const ULTIMO_AGGIORNAMENTO = "19 dicembre 2026";
 
 export default function PrivacyPolicy() {
   return (
     <>
-    <Navbar />
-    <main className="legal-page site-shell">
-    <div className="max-w-4xl mx-auto">
-      <Typography
-        variant="h1"
-        className="mb-8 text-[#CB997E]"
-        placeholder={undefined}
-        onPointerEnterCapture={undefined}
-        onPointerLeaveCapture={undefined}
-      >
-        Informativa sulla Privacy
-      </Typography>
+      <Navbar />
+      <main className="legal-page site-shell">
+        <h1>Informativa sulla privacy e sui cookie</h1>
 
-      <div className="space-y-8">
         <section>
-          <Typography
-            variant="h3"
-            className="mb-4 text-gray-800"
-            placeholder={undefined}
-            onPointerEnterCapture={undefined}
-            onPointerLeaveCapture={undefined}
-          >
-            Introduzione
-          </Typography>
-          <Typography
-            className="text-gray-600"
-            placeholder={undefined}
-            onPointerEnterCapture={undefined}
-            onPointerLeaveCapture={undefined}
-          >
-            La presente Informativa sulla Privacy descrive come Mysa Massaggi
-            (&quot;noi&quot;, &quot;nostro&quot; o &quot;la Società&quot;)
-            raccoglie, utilizza e condivide le informazioni personali quando
-            utilizzi il nostro sito web. Ci impegniamo a proteggere la tua
-            privacy e a gestire i tuoi dati personali in modo trasparente e
-            responsabile.
-          </Typography>
+          <h3>Titolare del trattamento</h3>
+          <p>
+            Mysa Massaggi – P.IVA {contatti.partitaIva}, {contatti.via}, {contatti.cap} {contatti.citta} ({contatti.provincia}).
+            Email: <a href={`mailto:${contatti.email}`}>{contatti.email}</a> · Telefono: <a href={contatti.telefonoHref}>{contatti.telefono}</a>.
+          </p>
         </section>
 
         <section>
-          <Typography
-            variant="h3"
-            className="mb-4 text-gray-800"
-            placeholder={undefined}
-            onPointerEnterCapture={undefined}
-            onPointerLeaveCapture={undefined}
-          >
-            Raccolta delle Informazioni
-          </Typography>
-          <Typography
-            className="text-gray-600 mb-4"
-            placeholder={undefined}
-            onPointerEnterCapture={undefined}
-            onPointerLeaveCapture={undefined}
-          >
-            Raccogliamo le seguenti tipologie di informazioni:
-          </Typography>
-          <ul className="list-disc pl-6 space-y-2 text-gray-600">
-            <li>Dati di navigazione e cookie</li>
-            <li>Informazioni sul dispositivo e sulla connessione internet</li>
+          <h3>Quali dati trattiamo</h3>
+          <ul>
+            <li>
+              <strong>Dati tecnici di navigazione:</strong> come ogni sito web, il server che lo ospita registra
+              automaticamente dati tecnici (indirizzo IP, tipo di browser, pagine richieste, data e ora) necessari a
+              erogare il sito e a garantirne la sicurezza.
+            </li>
+            <li>
+              <strong>Dati che ci fornisci tu:</strong> se ci chiami o ci scrivi, trattiamo nome, numero di telefono,
+              email e le informazioni che scegli di comunicarci per rispondere e organizzare l&apos;appuntamento.
+            </li>
+          </ul>
+          <p>Il sito non contiene moduli di raccolta dati, strumenti di analytics né cookie di profilazione.</p>
+        </section>
+
+        <section>
+          <h3>Cookie e tecnologie simili</h3>
+          <ul>
+            <li>
+              <strong>Preferenza sul consenso (tecnico):</strong> salviamo nel tuo browser (localStorage, chiave
+              <code> cookieConsent</code>) la scelta fatta sul banner, per non riproportelo a ogni visita. È
+              necessario al funzionamento del sito e non richiede consenso.
+            </li>
+            <li>
+              <strong>Google Maps (terze parti, solo con consenso):</strong> la mappa nella sezione &quot;Dove
+              siamo&quot; è fornita da Google Ireland Ltd e viene caricata solo se accetti. Google può impostare
+              cookie e raccogliere dati secondo la propria{" "}
+              <a href="https://policies.google.com/privacy?hl=it" target="_blank" rel="noopener noreferrer">informativa sulla privacy</a>.
+              Se rifiuti, la mappa non viene caricata e puoi comunque aprire le indicazioni su Google Maps con
+              l&apos;apposito link.
+            </li>
+          </ul>
+          <p>
+            Puoi cambiare idea in qualsiasi momento con il pulsante &quot;Preferenze cookie&quot; in fondo a ogni
+            pagina: il banner comparirà di nuovo.
+          </p>
+        </section>
+
+        <section>
+          <h3>Finalità e basi giuridiche</h3>
+          <ul>
+            <li>Erogare il sito e garantirne la sicurezza – legittimo interesse (art. 6.1.f GDPR).</li>
+            <li>Rispondere alle tue richieste e gestire gli appuntamenti – misure precontrattuali e contrattuali (art. 6.1.b GDPR).</li>
+            <li>Adempiere agli obblighi fiscali e di legge – obbligo legale (art. 6.1.c GDPR).</li>
+            <li>Mostrare la mappa di Google Maps – consenso (art. 6.1.a GDPR), revocabile in ogni momento.</li>
           </ul>
         </section>
 
         <section>
-          <Typography
-            variant="h3"
-            className="mb-4 text-gray-800"
-            placeholder={undefined}
-            onPointerEnterCapture={undefined}
-            onPointerLeaveCapture={undefined}
-          >
-            Utilizzo dei Cookie
-          </Typography>
-          <Typography
-            className="text-gray-600 mb-4"
-            placeholder={undefined}
-            onPointerEnterCapture={undefined}
-            onPointerLeaveCapture={undefined}
-          >
-            Utilizziamo i cookie per:
-          </Typography>
-          <ul className="list-disc pl-6 space-y-2 text-gray-600">
-            <li>Migliorare l&apos;esperienza di navigazione</li>
-            <li>Ricordare le tue preferenze</li>
-            <li>Analizzare l&apos;utilizzo del sito</li>
-            <li>Personalizzare i contenuti</li>
-          </ul>
+          <h3>Conservazione</h3>
+          <p>
+            I dati delle richieste sono conservati per il tempo necessario a gestirle; i dati legati a prestazioni e
+            fatturazione per il periodo previsto dalla normativa fiscale (di norma 10 anni). I dati tecnici di
+            navigazione sono conservati dal fornitore di hosting per il tempo strettamente necessario.
+          </p>
         </section>
 
         <section>
-          <Typography
-            variant="h3"
-            className="mb-4 text-gray-800"
-            placeholder={undefined}
-            onPointerEnterCapture={undefined}
-            onPointerLeaveCapture={undefined}
-          >
-            Utilizzo delle Informazioni
-          </Typography>
-          <Typography
-            className="text-gray-600 mb-4"
-            placeholder={undefined}
-            onPointerEnterCapture={undefined}
-            onPointerLeaveCapture={undefined}
-          >
-            Utilizziamo le informazioni raccolte per:
-          </Typography>
-          <ul className="list-disc pl-6 space-y-2 text-gray-600">
-            <li>Fornire e gestire i nostri servizi</li>
-            <li>Processare le tue prenotazioni</li>
-            <li>Comunicare con te riguardo ai nostri servizi</li>
-            <li>Migliorare il nostro sito web</li>
-            <li>Rispettare i nostri obblighi legali</li>
-          </ul>
+          <h3>I tuoi diritti</h3>
+          <p>
+            Puoi chiedere in ogni momento l&apos;accesso ai tuoi dati, la rettifica, la cancellazione, la limitazione
+            del trattamento, la portabilità e opporti al trattamento (artt. 15–22 GDPR), scrivendo a{" "}
+            <a href={`mailto:${contatti.email}`}>{contatti.email}</a>. Hai inoltre diritto di proporre reclamo al
+            Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener noreferrer">garanteprivacy.it</a>).
+          </p>
         </section>
 
         <section>
-          <Typography
-            variant="h3"
-            className="mb-4 text-gray-800"
-            placeholder={undefined}
-            onPointerEnterCapture={undefined}
-            onPointerLeaveCapture={undefined}
-          >
-            Protezione dei Dati
-          </Typography>
-          <Typography
-            className="text-gray-600"
-            placeholder={undefined}
-            onPointerEnterCapture={undefined}
-            onPointerLeaveCapture={undefined}
-          >
-            Implementiamo misure di sicurezza tecniche e organizzative
-            appropriate per proteggere i tuoi dati personali contro
-            l&apos;accesso non autorizzato, la perdita o l&apos;alterazione. I
-            tuoi dati vengono conservati su server sicuri e l&apos;accesso è
-            limitato al personale autorizzato.
-          </Typography>
+          <h3>Modifiche</h3>
+          <p>
+            Questa informativa può essere aggiornata; la versione in vigore è sempre pubblicata su questa pagina.
+            Ultimo aggiornamento: {ULTIMO_AGGIORNAMENTO}.
+          </p>
         </section>
-
-        <section>
-          <Typography
-            variant="h3"
-            className="mb-4 text-gray-800"
-            placeholder={undefined}
-            onPointerEnterCapture={undefined}
-            onPointerLeaveCapture={undefined}
-          >
-            I Tuoi Diritti
-          </Typography>
-          <Typography
-            className="text-gray-600 mb-4"
-            placeholder={undefined}
-            onPointerEnterCapture={undefined}
-            onPointerLeaveCapture={undefined}
-          >
-            Hai il diritto di:
-          </Typography>
-          <ul className="list-disc pl-6 space-y-2 text-gray-600">
-            <li>Accedere ai tuoi dati personali</li>
-            <li>Richiedere la correzione dei dati inesatti</li>
-            <li>Richiedere la cancellazione dei tuoi dati</li>
-            <li>Opporti al trattamento dei tuoi dati</li>
-            <li>Richiedere la portabilità dei dati</li>
-          </ul>
-        </section>
-
-        <section>
-          <Typography
-            variant="h3"
-            className="mb-4 text-gray-800"
-            placeholder={undefined}
-            onPointerEnterCapture={undefined}
-            onPointerLeaveCapture={undefined}
-          >
-            Contatti
-          </Typography>
-          <Typography
-            className="text-gray-600"
-            placeholder={undefined}
-            onPointerEnterCapture={undefined}
-            onPointerLeaveCapture={undefined}
-          >
-            Per qualsiasi domanda riguardante questa Informativa sulla Privacy o
-            per esercitare i tuoi diritti, puoi contattarci a:
-          </Typography>
-          <div className="mt-4 p-4 bg-gray-50 rounded-lg">
-            <Typography
-              className="text-gray-600"
-              placeholder={undefined}
-              onPointerEnterCapture={undefined}
-              onPointerLeaveCapture={undefined}
-            >
-              Email: info@mysamassaggi.it
-              <br />
-              Telefono: +39 339 2935151
-              <br />
-              Indirizzo: Via Rima, 21 - Ronchi dei Legionari (GO)
-            </Typography>
-          </div>
-        </section>
-
-        <section>
-          <Typography
-            variant="h3"
-            className="mb-4 text-gray-800"
-            placeholder={undefined}
-            onPointerEnterCapture={undefined}
-            onPointerLeaveCapture={undefined}
-          >
-            Modifiche alla Privacy Policy
-          </Typography>
-          <Typography
-            className="text-gray-600"
-            placeholder={undefined}
-            onPointerEnterCapture={undefined}
-            onPointerLeaveCapture={undefined}
-          >
-            Ci riserviamo il diritto di modificare questa Informativa sulla
-            Privacy in qualsiasi momento. Le modifiche saranno pubblicate su
-            questa pagina e, se significative, ti informeremo tramite email o
-            attraverso una notifica sul nostro sito web.
-          </Typography>
-        </section>
-
-        <section>
-          <Typography
-            variant="h3"
-            className="mb-4 text-gray-800"
-            placeholder={undefined}
-            onPointerEnterCapture={undefined}
-            onPointerLeaveCapture={undefined}
-          >
-            Ultimo Aggiornamento
-          </Typography>
-          <Typography
-            className="text-gray-600"
-            placeholder={undefined}
-            onPointerEnterCapture={undefined}
-            onPointerLeaveCapture={undefined}
-          >
-            Questa Informativa sulla Privacy è stata aggiornata l&apos;ultima
-            volta il {new Date().toLocaleDateString("it-IT")}.
-          </Typography>
-        </section>
-      </div>
-    </div>
-    </main>
-    <Footer />
+      </main>
+      <Footer />
     </>
   );
 }

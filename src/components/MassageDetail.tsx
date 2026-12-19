@@ -1,18 +1,17 @@
 "use client";
 
+import type { Massaggio } from "@/const";
 import { XMarkIcon } from "@heroicons/react/24/outline";
-import Image from "next/image";
-import { ReactNode, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
+import { TreatmentContent } from "./TreatmentContent";
 
 interface MassageDetailProps {
-  isOpen: boolean;
+  massaggio: Massaggio | null;
   onClose: () => void;
-  title: string;
-  images: string[];
-  description: ReactNode;
 }
 
-export function MassageDetail({ isOpen, onClose, title, images, description }: MassageDetailProps) {
+export function MassageDetail({ massaggio, onClose }: MassageDetailProps) {
+  const isOpen = massaggio !== null;
   const closeRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
 
@@ -47,7 +46,7 @@ export function MassageDetail({ isOpen, onClose, title, images, description }: M
     };
   }, [isOpen, onClose]);
 
-  if (!isOpen) return null;
+  if (!massaggio) return null;
 
   return (
     <div className="detail-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
@@ -57,16 +56,8 @@ export function MassageDetail({ isOpen, onClose, title, images, description }: M
           <button ref={closeRef} type="button" onClick={onClose} aria-label="Chiudi i dettagli del massaggio"><XMarkIcon aria-hidden="true" /></button>
         </div>
         <div className="detail-panel__scroll">
-          <h2 id="massage-detail-title">{title}</h2>
-          <div className="detail-panel__images">
-            {images.map((image, index) => (
-              <div className="detail-panel__image" key={`${image}-${index}`}>
-                <Image src={image} alt={`${title}, immagine ${index + 1}`} fill sizes="(max-width: 767px) 50vw, 35vw" />
-              </div>
-            ))}
-          </div>
-          <div className="detail-panel__description">{description}</div>
-          <a className="button button--primary detail-panel__cta" href="tel:+393392935151">Chiedi informazioni <span aria-hidden="true">↗</span></a>
+          <h2 id="massage-detail-title">{massaggio.titolo}</h2>
+          <TreatmentContent massaggio={massaggio} />
         </div>
       </div>
     </div>

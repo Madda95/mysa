@@ -1,426 +1,363 @@
-export const massaggi = [
+import type { ReactNode } from "react";
+
+export const SITE_URL = "https://mysamassaggi.it";
+
+export const contatti = {
+  telefono: "+39 339 2935151",
+  telefonoHref: "tel:+393392935151",
+  email: "info@mysamassaggi.it",
+  via: "Via Rima, 21",
+  cap: "34077",
+  citta: "Ronchi dei Legionari",
+  provincia: "GO",
+  partitaIva: "01278190317",
+  mapsUrl:
+    "https://www.google.com/maps/search/?api=1&query=Mysa+Massaggi+Via+Rima+21+Ronchi+dei+Legionari",
+};
+
+export const DISCLAIMER_BENESSERE =
+  "I trattamenti sono finalizzati al benessere della persona e non sostituiscono visite, diagnosi o terapie mediche.";
+
+export type Massaggio = {
+  slug: string;
+  titolo: string;
+  descrizioneLite: string;
+  descrizione: ReactNode;
+  /** Foto del trattamento. Vuoto finché non ci sono foto dedicate. */
+  images: string[];
+};
+
+export const massaggi: Massaggio[] = [
   {
-    id: "massaggio-connettivale",
+    slug: "massaggio-connettivale",
     titolo: "Massaggio Connettivale Riflessogeno",
     descrizioneLite:
-      "Tecnica manuale che agisce sul tessuto connettivo per stimolare risposte riflesse negli organi interni e nei sistemi corporei, migliorando la circolazione e riducendo tensioni muscolari.",
+      "Tecnica manuale che lavora sul tessuto connettivo con trazioni lente e profonde, per sciogliere le tensioni e favorire circolazione e rilassamento.",
     descrizione: (
-      <div className="space-y-4">
-        <p className="text-base leading-relaxed text-gray-700">
+      <>
+        <p>
           Il massaggio connettivale riflessogeno è una tecnica manuale che
           consiste in trazioni della cute effettuate con i polpastrelli, agendo
-          sul tessuto connettivo per stimolare una risposta riflessa negli
-          organi interni e nei sistemi corporei.
+          sul tessuto connettivo.
         </p>
-        <p className="text-base leading-relaxed text-gray-700">
-          Si applicano manovre profonde e lente sul tessuto connettivo, in
-          particolare nelle zone in cui si rilevano tensioni o alterazioni.
-          Questa forma di massaggio si basa sull&apos;idea che il tessuto
-          connettivo non ha solo un semplice supporto strutturale, ma ha anche
-          un ruolo fondamentale nella comunicazione tra diverse parti del corpo.
+        <p>
+          Si applicano manovre profonde e lente, in particolare nelle zone in
+          cui si percepiscono tensioni. Questa forma di massaggio si basa
+          sull&apos;idea che il tessuto connettivo non abbia solo un ruolo di
+          supporto strutturale, ma partecipi anche alla comunicazione tra le
+          diverse parti del corpo.
         </p>
-        <p className="text-base leading-relaxed text-gray-700">
-          L&apos;obiettivo è creare una risposta riflessa che influenzi muscoli,
-          organi e sistema nervoso autonomo.
-        </p>
-        <h4 className="text-xl font-semibold text-[#CB997E] mt-6 mb-4">
-          Benefici del massaggio connettivale riflessogeno
-        </h4>
-        <ul className="list-disc pl-6 space-y-2">
-          <li className="text-base leading-relaxed text-gray-700">
-            Migliora la circolazione e il drenaggio linfatico
-          </li>
-          <li className="text-base leading-relaxed text-gray-700">
-            Riduce tensioni muscolari e rigidità articolare, utile in caso di
-            dolori muscolo-scheletrici (cervicalgia, lombalgia, sciatalgia,
-            ecc.)
-          </li>
-          <li className="text-base leading-relaxed text-gray-700">
-            Favorisce il rilassamento e il riequilibrio del sistema nervoso
-          </li>
-          <li className="text-base leading-relaxed text-gray-700">
-            Può aiutare in caso di disturbi viscerali funzionali (problemi
-            digestivi, intestinali, ecc.)
-          </li>
-          <li className="text-base leading-relaxed text-gray-700">
-            Utile nel trattamento di dolori cronici e posturali
-          </li>
-          <li className="text-base leading-relaxed text-gray-700">
-            Ha effetti rilassanti e può aiutare a ridurre lo stress e
-            l&apos;ansia, promuovendo una sensazione generale di benessere
+        <h4>Benefici del massaggio connettivale riflessogeno</h4>
+        <ul>
+          <li>Favorisce la circolazione e il drenaggio dei liquidi</li>
+          <li>Aiuta a sciogliere tensioni muscolari e rigidità</li>
+          <li>Favorisce il rilassamento e una postura più sciolta</li>
+          <li>
+            Ha un effetto rilassante che aiuta a ridurre lo stress, promuovendo
+            una sensazione generale di benessere
           </li>
         </ul>
-      </div>
+      </>
     ),
-    previewImage: [
+    images: [
       "/image/massaggi/CONNETTIVALE.jpeg",
       "/image/massaggi/CONNETTIVALE2.jpeg",
     ],
   },
   {
-    id: "massaggio-bionaturale",
+    slug: "massaggio-bionaturale",
     titolo: "Massaggio Bionaturale",
     descrizioneLite:
       "Pratica olistica che combina diverse tecniche di massaggio e l'uso di elementi naturali per promuovere il benessere fisico, mentale ed emozionale.",
     descrizione: (
-      <div className="space-y-4">
-        <p className="text-base leading-relaxed text-gray-700">
+      <>
+        <p>
           Il massaggio bionaturale è una pratica olistica che combina diverse
-          tecniche di massaggio e l&apos;uso di diversi elementi naturali tra
-          cui oli essenziali. L&apos;obiettivo principale di questo tipo di
-          massaggio è quello di promuovere il benessere fisico, mentale ed
-          emozionale, favorendo il rilassamento e la riduzione dello stress.
+          tecniche di massaggio e l&apos;uso di elementi naturali, tra cui oli
+          essenziali. L&apos;obiettivo è promuovere il benessere fisico,
+          mentale ed emozionale, favorendo il rilassamento e la riduzione dello
+          stress.
         </p>
-        <h4 className="text-xl font-semibold text-[#CB997E] mt-6 mb-4">
-          Caratteristiche del massaggio bionaturale:
-        </h4>
-        <ol className="list-decimal pl-6 space-y-2">
-          <li className="text-base leading-relaxed text-gray-700">
-            <strong className="text-gray-800">Tecniche Varie:</strong> può
-            includere massaggi svedesi, linfodrenaggio, riflessologia, tecniche
-            miofasciali e altre tecniche, adattandosi alle esigenze individuali
-            del cliente.
+        <h4>Caratteristiche del massaggio bionaturale</h4>
+        <ol>
+          <li>
+            <strong>Tecniche varie:</strong> può includere massaggio svedese,
+            linfodrenaggio, riflessologia, tecniche miofasciali e altre
+            tecniche, adattandosi alle esigenze di ogni persona.
           </li>
-          <li className="text-base leading-relaxed text-gray-700">
-            <strong className="text-gray-800">Oli Essenziali:</strong> spesso si
-            utilizzano oli essenziali naturali, scelti in base alle proprietà
-            che offrono (come rilassamento, energizzazione, ecc.). Questi oli
-            possono essere mescolati con oli vettori per un&apos;applicazione
-            più delicata sulla pelle.
+          <li>
+            <strong>Oli essenziali:</strong> si utilizzano oli essenziali
+            naturali, scelti in base alle loro proprietà (rilassanti,
+            energizzanti…) e miscelati con oli vettori per un&apos;applicazione
+            delicata sulla pelle.
           </li>
-          <li className="text-base leading-relaxed text-gray-700">
-            <strong className="text-gray-800">Approccio Olistico:</strong> si
-            considera l&apos;individuo nella sua totalità, prendendo in
-            considerazione non solo il corpo, ma anche la mente e lo spirito.
-            Questo approccio mira a ristabilire l&apos;armonia e
-            l&apos;equilibrio interiore.
+          <li>
+            <strong>Approccio olistico:</strong> si considera la persona nella
+            sua totalità — corpo, mente e spirito — per ritrovare armonia ed
+            equilibrio interiore.
           </li>
-          <li className="text-base leading-relaxed text-gray-700">
-            <strong className="text-gray-800">Benefici Potenziali:</strong> può
-            aiutare a ridurre l&apos;ansia, migliorare la circolazione,
-            alleviare tensioni muscolari, migliorare la qualità del sonno e
-            promuovere una sensazione generale di benessere.
+          <li>
+            <strong>Benefici:</strong> aiuta a ridurre la tensione, favorisce
+            la circolazione, scioglie le tensioni muscolari, migliora la
+            qualità del riposo e dona una sensazione generale di benessere.
           </li>
         </ol>
-      </div>
+      </>
     ),
-    previewImage: [
+    images: [
       "/image/massaggi/BIONATURALE.jpeg",
       "/image/massaggi/BIONATURALE2.jpeg",
     ],
   },
   {
-    id: "chakra-balancing-massage",
+    slug: "chakra-balancing-massage",
     titolo: "Chakra Balancing Massage",
     descrizioneLite:
-      "Tecnica di massaggio che si basa sull'interazione delle fasce muscolari e l'energia vitale corrispondente ai 7 Chakra Principali, connettendo l'essere dell'individuo su vari piani.",
+      "Tecnica di massaggio che si basa sull'interazione delle fasce muscolari e l'energia vitale corrispondente ai 7 Chakra principali, connettendo l'essere dell'individuo su vari piani.",
     descrizione: (
-      <div className="space-y-4">
-        <p className="text-base leading-relaxed text-gray-700">
-          Il Chakra Balancing Massage è una tecnica di Massaggio che si basa
+      <>
+        <p>
+          Il Chakra Balancing Massage è una tecnica di massaggio che si basa
           sull&apos;interazione delle fasce muscolari e l&apos;energia vitale
-          corrispondente ai 7 Chakra Principali. La finalità di tale massaggio è
-          di connettere tutto l&apos;essere dell&apos;individuo sul piano
-          fisico, psicologico, emozionale ed energetico.
+          corrispondente ai 7 Chakra principali. La finalità di questo massaggio
+          è connettere tutto l&apos;essere della persona sul piano fisico,
+          psicologico, emozionale ed energetico.
         </p>
-        <p className="text-base leading-relaxed text-gray-700">
+        <p>
           Le manovre fluide e continue permettono all&apos;operatore di
           &quot;sentire&quot; le tensioni superficiali e profonde del ricevente,
-          innescando una comunicazione sensoriale. Questo dialogo profondo,
-          produce un rilascio tensivo ed un piacevole abbandono, accompagnando
-          il ricevente ad uno stato di benessere profondo.
+          innescando una comunicazione sensoriale. Questo dialogo profondo
+          produce un rilascio delle tensioni e un piacevole abbandono,
+          accompagnando il ricevente in uno stato di benessere profondo.
         </p>
-      </div>
+      </>
     ),
-    previewImage: [
+    images: [
       "/image/massaggi/CHAKRABLANCING.jpeg",
       "/image/massaggi/CHAKRABALANCING2.jpeg",
     ],
   },
   {
-    id: "riflessologia-plantare-cinese",
+    slug: "riflessologia-plantare-cinese",
     titolo: "Riflessologia Plantare Cinese (On Zon Su)",
     descrizioneLite:
-      "Antico massaggio cinese del piede basato sulla filosofia taoista, stimola il flusso di energia del Qi, riequilibrando mente e corpo.",
+      "Antico massaggio cinese del piede basato sulla filosofia taoista: stimola il flusso di energia del Qi, riequilibrando mente e corpo.",
     descrizione: (
-      <div className="space-y-4">
-        <p className="text-base leading-relaxed text-gray-700">
-          L&apos;ON ZON ZU è un antico massaggio cinese del piede basato sulla
-          filosofia taoista. La riflessologia plantare ON ZON ZU stimola il
-          flusso di energia del Qi, riequilibrando mente e corpo. Aiuta a
-          migliorare le funzioni corporee e allevia disturbi come dolori
-          articolari, cefalee e problemi digestivi. Favorisce il rilassamento,
-          riducendo ansia e tensione emotiva. Il suo effetto armonizzante
-          promuove il benessere fisico e mentale.
+      <>
+        <p>
+          L&apos;On Zon Su è un antico massaggio cinese del piede basato sulla
+          filosofia taoista. Stimola il flusso di energia del Qi, riequilibrando
+          mente e corpo. Favorisce il rilassamento, aiuta a ridurre la tensione
+          emotiva e il suo effetto armonizzante promuove il benessere fisico e
+          mentale.
         </p>
-        <p className="text-base leading-relaxed text-gray-700">
-          Ogni area del piede corrisponde a specifici organi e sistemi del
-          corpo, secondo la mappa riflessologica. Stimolando questi punti,
-          l&apos;ON ZON ZU mira a liberare eventuali blocchi, favorendo così un
-          miglior funzionamento degli organi interni e contribuendo al
-          riequilibrio del corpo.
+        <p>
+          Secondo la mappa riflessologica, ogni area del piede corrisponde a
+          specifiche zone del corpo. Stimolando questi punti, l&apos;On Zon Su
+          mira a liberare eventuali blocchi energetici e a contribuire al
+          riequilibrio della persona.
         </p>
-        <p className="text-base leading-relaxed text-gray-700">
-          La sessione di ON ZON ZU può includere tecniche di pressione, frizione
-          e allungamento, applicate con vari livelli di intensità a seconda
-          delle esigenze individuali. Questo approccio personalizzato non solo
-          tiene conto della condizione fisica del ricevente, ma anche del suo
-          stato emotivo, creando un&apos;esperienza olistica che affronta il
-          benessere complessivo.
+        <p>
+          La sessione può includere tecniche di pressione, frizione e
+          allungamento, applicate con diversi livelli di intensità a seconda
+          delle esigenze. Questo approccio personalizzato tiene conto non solo
+          della condizione fisica del ricevente, ma anche del suo stato
+          emotivo, creando un&apos;esperienza olistica.
         </p>
-        <p className="text-base leading-relaxed text-gray-700">
+        <p>
           La pratica regolare di questo tipo di riflessologia può contribuire a
-          mantenere un equilibrio duraturo tra corpo e mente, migliorando la
-          qualità della vita complessiva.
+          mantenere un equilibrio duraturo tra corpo e mente.
         </p>
-      </div>
+      </>
     ),
-    previewImage: [
+    images: [
       "/image/massaggi/RIFLESSOLOGIA.jpeg",
       "/image/massaggi/RIFLESSOLOGIA2.jpeg",
     ],
   },
   {
-    id: 1,
+    slug: "metodo-osteonat",
     titolo: "Metodo OsteoNat",
     descrizioneLite:
-      "Un approccio integrato che combina tecniche manuali, viscerali e posturali per migliorare il benessere psicofisico.",
-    previewImage: [
-      "/image/massaggi/OSTEONAT.jpeg",
-      "/image/massaggi/OSTEONAT2.jpeg",
-    ],
+      "Un approccio integrato che combina tecniche manuali, addominali e posturali per migliorare il benessere psicofisico.",
     descrizione: (
-      <div className="space-y-4">
-        <p className="text-base leading-relaxed text-gray-700">
-          Il metodo OsteoNat si distingue per la sua integrazione di diverse
-          tecniche, mirando ad un approccio globale al benessere. Attraverso
-          l&apos;uso di tecniche manuali moderne, l&apos;attenzione alla salute
-          viscerale e la posturologia, il metodo si propone di trattare il corpo
-          nella sua totalità, favorendo un miglioramento duraturo della salute e
-          del benessere psicofisico.
+      <>
+        <p>
+          Il metodo OsteoNat si distingue per l&apos;integrazione di diverse
+          tecniche, con un approccio globale al benessere. Attraverso tecniche
+          manuali moderne, manovre dolci sull&apos;addome e la posturologia
+          applicata al wellness, il metodo considera il corpo nella sua
+          totalità, favorendo un benessere psicofisico duraturo.
         </p>
-        <h4 className="text-xl font-semibold text-[#CB997E] mt-6 mb-4">
-          Tecniche Manuali Muscolo-Scheletriche
-        </h4>
-        <ul className="list-disc pl-6 space-y-2">
-          <li className="text-base leading-relaxed text-gray-700">
-            <strong className="text-gray-800">
-              Tecniche articolari indirette:
-            </strong>{" "}
-            ripristinano la mobilità senza forzare le articolazioni.
+        <h4>Tecniche manuali muscolo-scheletriche</h4>
+        <ul>
+          <li>
+            <strong>Tecniche articolari indirette:</strong> favoriscono la
+            mobilità senza forzare le articolazioni.
           </li>
-          <li className="text-base leading-relaxed text-gray-700">
-            <strong className="text-gray-800">Pompage miofasciale:</strong>{" "}
-            movimenti ritmici per il rilascio delle tensioni.
+          <li>
+            <strong>Pompage miofasciale:</strong> movimenti ritmici per il
+            rilascio delle tensioni.
           </li>
-          <li className="text-base leading-relaxed text-gray-700">
-            <strong className="text-gray-800">
-              Tecniche ad energia muscolare:
-            </strong>{" "}
-            contrazione volontaria per il rilassamento muscolare.
+          <li>
+            <strong>Tecniche a energia muscolare:</strong> contrazione
+            volontaria per il rilassamento muscolare.
           </li>
         </ul>
-        <h4 className="text-xl font-semibold text-[#CB997E] mt-6 mb-4">
-          Tecniche Viscerali
-        </h4>
-        <ul className="list-disc pl-6 space-y-2">
-          <li className="text-base leading-relaxed text-gray-700">
-            Rilascio delle tensioni negli organi.
-          </li>
-          <li className="text-base leading-relaxed text-gray-700">
-            Miglioramento del sistema digestivo e respiratorio.
-          </li>
-          <li className="text-base leading-relaxed text-gray-700">
-            Stimolazione della circolazione e drenaggio linfatico.
-          </li>
+        <h4>Manovre addominali</h4>
+        <ul>
+          <li>Manovre dolci sull&apos;addome per favorire il rilassamento.</li>
+          <li>Stimolazione della circolazione e del drenaggio dei liquidi.</li>
         </ul>
-        <h4 className="text-xl font-semibold text-[#CB997E] mt-6 mb-4">
-          Posturologia Applicata al Wellness
-        </h4>
-        <ul className="list-disc pl-6 space-y-2">
-          <li className="text-base leading-relaxed text-gray-700">
-            Valutazione posturale con protocolli personalizzati.
-          </li>
-          <li className="text-base leading-relaxed text-gray-700">
-            Tecniche di correzione per prevenire dolori cronici.
-          </li>
+        <h4>Posturologia applicata al wellness</h4>
+        <ul>
+          <li>Osservazione della postura con percorsi personalizzati.</li>
+          <li>Manovre e consigli per una postura più consapevole.</li>
         </ul>
-      </div>
+      </>
     ),
+    images: ["/image/massaggi/OSTEONAT.jpeg", "/image/massaggi/OSTEONAT2.jpeg"],
   },
   {
-    id: 2,
+    slug: "massaggio-decontratturante-sportivo",
     titolo: "Massaggio Decontratturante Sportivo",
     descrizioneLite:
       "Massaggio mirato a sciogliere le contratture muscolari, migliorando mobilità e circolazione.",
-    previewImage: [
+    descrizione: (
+      <>
+        <p>
+          Il massaggio decontratturante aiuta a sciogliere le contratture
+          muscolari e a ritrovare scioltezza nei movimenti. Viene eseguito su
+          aree specifiche con tecniche come sfioramento, frizione,
+          impastamento, percussione, rilascio miofasciale e pressione sui punti
+          trigger.
+        </p>
+        <ul>
+          <li>Riduzione della rigidità muscolare.</li>
+          <li>Maggiore scioltezza nei movimenti.</li>
+          <li>Stimolazione della circolazione sanguigna e linfatica.</li>
+          <li>Promozione del rilassamento.</li>
+        </ul>
+      </>
+    ),
+    images: [
       "/image/massaggi/DECONTRATTURANTE.jpeg",
       "/image/massaggi/DECONTRATTURANTE2.jpeg",
     ],
-    descrizione: (
-      <div className="space-y-4">
-        <p className="text-base leading-relaxed text-gray-700">
-          Il massaggio decontratturante è utile per alleviare le contratture
-          muscolari, migliorare la mobilità e ridurre il rischio di infortuni.
-          Viene eseguito su aree specifiche con tecniche come sfioramento,
-          frizione, impastamento, percussione, rilascio miofasciale e pressione
-          sui punti trigger.
-        </p>
-        <ul className="list-disc pl-6 space-y-2">
-          <li className="text-base leading-relaxed text-gray-700">
-            Riduzione della rigidità muscolare e del dolore.
-          </li>
-          <li className="text-base leading-relaxed text-gray-700">
-            Miglioramento della mobilità articolare.
-          </li>
-          <li className="text-base leading-relaxed text-gray-700">
-            Stimolazione della circolazione sanguigna e linfatica.
-          </li>
-          <li className="text-base leading-relaxed text-gray-700">
-            Promozione del rilassamento.
-          </li>
-        </ul>
-      </div>
-    ),
   },
   {
-    id: 3,
+    slug: "massaggio-in-gravidanza",
     titolo: "Massaggio in Gravidanza",
     descrizioneLite:
-      "Massaggio pensato per supportare il corpo della donna durante la gravidanza, alleviando dolori e stress.",
-    previewImage: [
+      "Massaggio pensato per accompagnare il corpo della donna durante la gravidanza, alleviando tensioni e stress.",
+    descrizione: (
+      <>
+        <p>
+          Il massaggio in gravidanza è un trattamento delicato, pensato per
+          accompagnare i cambiamenti del corpo della futura mamma. Aiuta a
+          ridurre stress, tensioni muscolari e sensazione di gonfiore, favorisce
+          la circolazione e il rilassamento, rafforzando il legame
+          madre-bambino.
+        </p>
+        <p>È consigliato consultare il proprio medico prima di iniziare.</p>
+      </>
+    ),
+    images: [
       "/image/massaggi/GRAVIDANZA.jpeg",
       "/image/massaggi/GRAVIDANZA2.jpeg",
     ],
-    descrizione: (
-      <div className="space-y-4">
-        <p className="text-base leading-relaxed text-gray-700">
-          Il massaggio in gravidanza è una pratica terapeutica progettata per
-          rispondere ai cambiamenti strutturali del corpo della futura mamma.
-          Riduce stress, dolori muscolari e gonfiori, migliora la circolazione e
-          favorisce il rilassamento, rafforzando il legame madre-bambino. È
-          consigliato consultare il medico prima di iniziare.
-        </p>
-      </div>
-    ),
   },
   {
-    id: 4,
+    slug: "massaggio-lomi-lomi",
     titolo: "Massaggio Lomi Lomi Hawaiano",
     descrizioneLite:
       "Tecnica tradizionale hawaiana che utilizza movimenti fluidi e profondi per favorire il rilassamento totale.",
-    previewImage: [
-      "/image/massaggi/LOMILOMI.jpeg",
-      "/image/massaggi/LOMILOMI2.jpeg",
-    ],
     descrizione: (
-      <div className="space-y-4">
-        <p className="text-base leading-relaxed text-gray-700">
-          Il massaggio Lomi Lomi, originario delle Hawaii, utilizza palmi,
-          avambracci e gomiti in movimenti ritmici che ricordano le onde del
-          mare. Si basa su principi olistici per stimolare il benessere fisico,
-          emotivo e spirituale, favorendo il rilascio delle tensioni muscolari e
-          il miglioramento della circolazione.
-        </p>
-      </div>
+      <p>
+        Il massaggio Lomi Lomi, originario delle Hawaii, utilizza palmi,
+        avambracci e gomiti in movimenti ritmici che ricordano le onde del mare.
+        Si basa su principi olistici per stimolare il benessere fisico, emotivo
+        e spirituale, favorendo il rilascio delle tensioni muscolari e la
+        circolazione.
+      </p>
     ),
+    images: ["/image/massaggi/LOMILOMI.jpeg", "/image/massaggi/LOMILOMI2.jpeg"],
   },
   {
-    id: 5,
+    slug: "massaggio-linfatico",
     titolo: "Massaggio Circolatorio Linfatico",
     descrizioneLite:
-      "Tecnica che stimola il sistema linfatico per drenare i liquidi in eccesso e favorire la detossificazione.",
-    previewImage: [
+      "Tecnica che stimola la circolazione linfatica per drenare i liquidi in eccesso e donare una sensazione di leggerezza.",
+    descrizione: (
+      <>
+        <p>
+          Il massaggio linfatico stimola il drenaggio dei liquidi, aiuta a
+          contrastare la ritenzione idrica e favorisce la circolazione. Si
+          utilizza una pressione leggera e ritmica lungo il percorso dei vasi
+          linfatici.
+        </p>
+        <ul>
+          <li>Aiuta a contrastare la ritenzione idrica.</li>
+          <li>Stimola la circolazione sanguigna e linfatica.</li>
+          <li>Riduce la sensazione di gonfiore e di gambe pesanti.</li>
+          <li>Favorisce il rilassamento muscolare.</li>
+        </ul>
+      </>
+    ),
+    images: [
       "/image/massaggi/LINFATICO.jpeg",
       "/image/massaggi/LINFODRENAGGIO2.jpeg",
     ],
-    descrizione: (
-      <div className="space-y-4">
-        <p className="text-base leading-relaxed text-gray-700">
-          Il massaggio linfatico stimola il drenaggio dei liquidi, riduce la
-          ritenzione idrica e migliora la circolazione. Si utilizza una
-          pressione leggera e ritmica lungo i vasi linfatici.
-        </p>
-        <ul className="list-disc pl-6 space-y-2">
-          <li className="text-base leading-relaxed text-gray-700">
-            Riduzione della ritenzione idrica.
-          </li>
-          <li className="text-base leading-relaxed text-gray-700">
-            Stimolazione della circolazione sanguigna e linfatica.
-          </li>
-          <li className="text-base leading-relaxed text-gray-700">
-            Alleviamento del gonfiore.
-          </li>
-          <li className="text-base leading-relaxed text-gray-700">
-            Rilassamento muscolare.
-          </li>
-          <li className="text-base leading-relaxed text-gray-700">
-            Detossificazione dell&apos;organismo.
-          </li>
-          <li className="text-base leading-relaxed text-gray-700">
-            Supporto al sistema immunitario.
-          </li>
-        </ul>
-      </div>
-    ),
   },
   {
-    id: 6,
+    slug: "massaggio-body-shaping",
     titolo: "Massaggio Body Shaping",
     descrizioneLite:
-      "Aiuta a combattere cellulite e ritenzione idrica stimolando il tessuto connettivo e la circolazione.",
-    previewImage: [
+      "Aiuta a contrastare gli inestetismi della cellulite e la ritenzione idrica, stimolando il tessuto connettivo e la circolazione.",
+    descrizione: (
+      <p>
+        Il massaggio body shaping aiuta a contrastare gli inestetismi della
+        cellulite e a favorire il drenaggio dei liquidi. Si concentra su aree
+        come cosce, glutei e addome, combinando manovre delicate ed energiche
+        per stimolare la circolazione e migliorare l&apos;aspetto della pelle.
+      </p>
+    ),
+    images: [
       "/image/massaggi/BODY_SHAPING.jpeg",
       "/image/massaggi/BODY_SHAPING2.jpeg",
+      "/image/massaggi/CELLULITE.jpeg",
+      "/image/massaggi/CELLULITE2.jpeg",
     ],
-    descrizione: (
-      <div className="space-y-4">
-        <p className="text-base leading-relaxed text-gray-700">
-          Il massaggio body shaping è utile per contrastare la cellulite e
-          favorire il drenaggio linfatico. Si concentra su aree critiche come
-          cosce, glutei e addome, combinando tocchi delicati ed energici per
-          migliorare la circolazione e l&apos;aspetto della pelle.
-        </p>
-      </div>
-    ),
   },
   {
-    id: 7,
+    slug: "massaggio-viso",
     titolo: "Massaggio al Viso",
     descrizioneLite:
-      "Rilassa i muscoli facciali e migliora l'aspetto della pelle, contribuendo anche alla riduzione dello stress.",
-    previewImage: ["/image/massaggi/VISO.jpeg", "/image/massaggi/VISO2.jpeg"],
+      "Rilassa i muscoli del viso e migliora l'aspetto della pelle, contribuendo anche a ridurre lo stress.",
     descrizione: (
-      <div className="space-y-4">
-        <p className="text-base leading-relaxed text-gray-700">
-          Il massaggio del viso apporta benefici estetici e terapeutici: stimola
-          la microcircolazione, riduce rughe e tensioni facciali, aumenta la
-          produzione di elastina e collagene, migliorando tonicità e luminosità
-          della pelle. È utile anche contro i segni dello stress e
-          dell&apos;invecchiamento.
-        </p>
-      </div>
+      <p>
+        Il massaggio del viso scioglie le tensioni dei muscoli facciali e
+        stimola la microcircolazione, donando alla pelle un aspetto più tonico,
+        disteso e luminoso. È un momento di relax che aiuta ad attenuare i
+        segni della stanchezza e dello stress.
+      </p>
     ),
+    images: ["/image/massaggi/VISO.jpeg", "/image/massaggi/VISO2.jpeg"],
   },
   {
-    id: 8,
+    slug: "massaggio-ayurveda",
     titolo: "Massaggio Ayurveda",
     descrizioneLite:
-      "Trattamento olistico che ristabilisce l'equilibrio tra corpo, mente e spirito usando oli e tecniche indiane.",
-    previewImage: [
-      "/image/massaggi/CHAKRABALANCING2.jpeg",
-      "/image/massaggi/CHAKRABLANCING.jpeg",
-    ],
+      "Trattamento olistico che ricerca l'equilibrio tra corpo, mente e spirito usando oli e tecniche della tradizione indiana.",
     descrizione: (
-      <div className="space-y-4">
-        <p className="text-base leading-relaxed text-gray-700">
-          Il massaggio ayurvedico è una tecnica millenaria indiana basata
-          sull&apos;Ayurveda. Utilizza movimenti lenti e oli essenziali scelti
-          in base al dosha del cliente per stimolare la circolazione, ridurre lo
-          stress e favorire la purificazione del corpo. Rilassa, tonifica e
-          migliora la pelle.
-        </p>
-      </div>
+      <p>
+        Il massaggio ayurvedico è una tecnica millenaria indiana basata
+        sull&apos;Ayurveda. Utilizza movimenti lenti e oli scelti in base al
+        dosha della persona per stimolare la circolazione, ridurre lo stress e
+        favorire un rilassamento profondo. Rilassa, tonifica e dona alla pelle
+        un aspetto più morbido.
+      </p>
     ),
+    images: [],
   },
 ];

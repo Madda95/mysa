@@ -18,7 +18,7 @@ export default function Hero() {
         </div>
         <figure className="hero__visual">
           <Image
-            src="/image/hero.png"
+            src="/image/hero.jpg"
             alt="Susanna Miotti, massaggiatrice di Mysa"
             fill
             priority

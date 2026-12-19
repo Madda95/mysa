@@ -32,16 +32,14 @@ export default function Resume() {
               Negli ultimi anni, sempre più persone si riavvicinano ai
               trattamenti olistici per prendersi cura di sé in modo naturale. Il
               massaggio è un prezioso alleato per corpo e mente: scioglie le
-              tensioni muscolari, allevia stress, ansia e stanchezza, regalando
+              tensioni muscolari, aiuta a ridurre stress e stanchezza, regalando
               un profondo senso di rilassamento.
             </p>
             <p>
-              Favorisce il rinnovamento cellulare, migliora l&apos;equilibrio
-              naturale della pelle, stimola la circolazione sanguigna e
-              linfatica e rende i tessuti più elastici. Agendo inoltre sul
-              sistema nervoso, dona calma o nuova energia a seconda delle
-              necessità e apporta benefici al sistema muscolare e scheletrico,
-              migliorando la postura e riducendo rigidità e contratture.
+              Stimola la circolazione sanguigna e linfatica, dona alla pelle
+              un aspetto più elastico e luminoso e, a seconda delle necessità,
+              regala calma o nuova energia. Aiuta inoltre a sciogliere rigidità
+              e contratture, per ritrovare una postura più rilassata.
             </p>
             <p>
               È ideale per chi pratica sport, per chi ha una vita più sedentaria,

@@ -1,5 +1,7 @@
-import Link from "next/link";
+import { contatti } from "@/const";
 import Image from "next/image";
+import Link from "next/link";
+import { CookiePreferencesButton } from "./CookieBanner";
 
 export function Footer() {
   return (
@@ -13,8 +15,10 @@ export function Footer() {
         </div>
         <div className="site-footer__details">
           <span>© {new Date().getFullYear()} Mysa Massaggi</span>
-          <span>P.IVA 01278190317</span>
+          <span>P.IVA {contatti.partitaIva}</span>
+          <a href={`mailto:${contatti.email}`}>{contatti.email}</a>
           <Link href="/privacy-policy">Privacy Policy</Link>
+          <CookiePreferencesButton />
         </div>
       </div>
     </footer>

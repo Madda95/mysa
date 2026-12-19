@@ -1,70 +1,37 @@
-/* eslint-disable @next/next/next-script-for-ga */
 import { Layout } from "@/components";
+import { SITE_URL } from "@/const";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
+const title = "Mysa Massaggi | Ronchi dei Legionari";
+const description =
+  "Massaggi per il benessere psicofisico a Ronchi dei Legionari: trattamenti personalizzati con Susanna Miotti, massaggiatrice diplomata.";
+
+// Icons, share image and manifest come from the file conventions in this folder
+// (favicon.ico, apple-icon.png, opengraph-image.jpg, manifest.ts).
 export const metadata: Metadata = {
-  title: "Mysa Massaggi | Ronchi dei Legionari",
-  description:
-    "Centro specializzato in massaggi terapeutici e benessere psicofisico, offrendo una varietà di trattamenti personalizzati.",
-  keywords:
-    "massaggi, benessere, Ronchi dei Legionari, massaggi terapeutici, centro massaggi, trattamenti personalizzati, massaggi connettivali, massaggi decontratturanti, massaggi in gravidanza",
+  metadataBase: new URL(SITE_URL),
+  title,
+  description,
   authors: [{ name: "Mysa Massaggi" }],
   creator: "Mysa Massaggi",
   publisher: "Mysa Massaggi",
-  formatDetection: {
-    email: false,
-    address: false,
-    telephone: false,
-  },
-  metadataBase: new URL("https://mysamassaggi.it"),
-  alternates: {
-    canonical: "/",
-  },
+  alternates: { canonical: "/" },
+  formatDetection: { email: false, address: false, telephone: false },
   openGraph: {
-    title: "Mysa Massaggi | Ronchi dei Legionari",
-    description:
-      "Centro specializzato in massaggi terapeutici e benessere psicofisico, offrendo una varietà di trattamenti personalizzati.",
-    url: "https://mysamassaggi.it",
+    title,
+    description,
+    url: SITE_URL,
     siteName: "Mysa Massaggi",
     locale: "it_IT",
     type: "website",
-    images: [
-      {
-        url: "/image/logo.svg",
-        width: 800,
-        height: 600,
-        alt: "Mysa Massaggi Logo",
-      },
-    ],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Mysa Massaggi | Ronchi dei Legionari",
-    description:
-      "Centro specializzato in massaggi terapeutici e benessere psicofisico, offrendo una varietà di trattamenti personalizzati.",
-    images: ["/image/logo.svg"],
-  },
+  twitter: { card: "summary_large_image", title, description },
   robots: {
     index: true,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
-  verification: {
-    google: "your-google-site-verification",
-  },
-  icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon.ico",
-    apple: "/apple-touch-icon.png",
-  },
-  manifest: "/site.webmanifest",
 };
 
 export const viewport: Viewport = {
@@ -74,24 +41,9 @@ export const viewport: Viewport = {
   themeColor: "#CB997E",
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="it" suppressHydrationWarning>
-      <head>
-        <link rel="shortcut icon" href="/image/logo.svg" type="image/png" />
-        <meta name="format-detection" content="telephone=no" />
-        <meta name="mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-        <meta name="apple-mobile-web-app-title" content="Mysa Massaggi" />
-        <meta name="application-name" content="Mysa Massaggi" />
-        <meta name="msapplication-TileColor" content="#CB997E" />
-        <meta name="theme-color" content="#CB997E" />
-      </head>
+    <html lang="it">
       <body>
         <Layout>{children}</Layout>
       </body>

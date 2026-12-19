@@ -2,7 +2,7 @@
 
 import { MapEmbed } from "@/components/MapEmbed";
 import { MassageDetail } from "@/components/MassageDetail";
-import { contatti, DISCLAIMER_BENESSERE, massaggi, type Massaggio } from "@/const";
+import { contatti, DISCLAIMER_BENESSERE, massaggi, whatsappHref, type Massaggio } from "@/const";
 import Image from "next/image";
 import type { MouseEvent } from "react";
 import { useState } from "react";
@@ -63,7 +63,11 @@ export default function Projects() {
               {contatti.via}<br />
               {contatti.cap} {contatti.citta} ({contatti.provincia})
             </address>
-            <a className="button button--primary" href={contatti.telefonoHref}>Chiama il {contatti.telefono} <span aria-hidden="true">↗</span></a>
+            <p className="visit-section__note">{contatti.ricevimento}</p>
+            <div className="contact-actions">
+              <a className="button button--primary" href={contatti.telefonoHref}>Chiama il {contatti.telefono} <span aria-hidden="true">↗</span></a>
+              <a className="button button--secondary" href={whatsappHref()} target="_blank" rel="noopener noreferrer">Scrivi su WhatsApp <span aria-hidden="true">↗</span></a>
+            </div>
             <a className="text-link" href={`mailto:${contatti.email}`}>Scrivi a {contatti.email} <span aria-hidden="true">↗</span></a>
             <a className="text-link" href={contatti.mapsUrl} target="_blank" rel="noopener noreferrer">Apri le indicazioni <span aria-hidden="true">↗</span></a>
           </div>

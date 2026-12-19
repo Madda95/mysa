@@ -32,6 +32,9 @@ h2 { font-size: clamp(2.65rem, 8vw, 5rem); font-weight: 400; line-height: 1.07; 
 .button { min-height: 50px; display: inline-flex; align-items: center; justify-content: space-between; gap: 24px; padding: 12px 19px; border-radius: 3px; font-size: .9rem; font-weight: 700; text-decoration: none; transition: background .2s ease, transform .2s ease; }
 .button--primary { background: var(--brand-deep); color: #fff; }
 .button--primary:hover { background: var(--brand-deeper); transform: translateY(-2px); }
+.button--secondary { background: #fff; color: var(--ink); border: 1px solid var(--brand-deep); }
+.button--secondary:hover { background: var(--wash); transform: translateY(-2px); }
+.contact-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
 .text-link { display: inline-flex; align-items: center; gap: 11px; min-height: 44px; color: var(--ink); font-size: .9rem; font-weight: 600; text-decoration: underline; text-decoration-color: var(--brand); text-underline-offset: 7px; }
 .text-link:hover { color: var(--brand-deep); }
 
@@ -113,7 +116,7 @@ h2 { font-size: clamp(2.65rem, 8vw, 5rem); font-weight: 400; line-height: 1.07; 
 .visit-section__copy h2 { max-width: 10ch; }
 .visit-section__copy p { max-width: 36ch; margin-top: 20px; color: var(--body); font-size: 1.05rem; line-height: 1.7; }
 .visit-section address { margin-top: 29px; font-size: 1.15rem; font-style: normal; line-height: 1.5; }
-.visit-section__copy .button { margin-top: 28px; }
+.visit-section .visit-section__note { margin-top: 10px; font-size: .95rem; font-style: italic; }
 .visit-section__copy .text-link { display: flex; width: fit-content; margin-top: 10px; }
 .visit-section__map { min-height: 330px; overflow: hidden; background: #fff; }
 .visit-section__map iframe { display: block; width: 100%; height: 100%; min-height: 330px; border: 0; }
@@ -153,6 +156,7 @@ h2 { font-size: clamp(2.65rem, 8vw, 5rem); font-weight: 400; line-height: 1.07; 
 .treatment-page h1 { max-width: 14ch; margin-top: 24px; font-size: clamp(2.65rem, 8vw, 4.5rem); font-weight: 400; line-height: 1.07; letter-spacing: -.035em; }
 .treatment-page .treatment-gallery { max-width: 780px; }
 .wellness-note { max-width: 67ch; margin-top: 28px; color: var(--body); font-size: .85rem; font-style: italic; line-height: 1.6; }
+.wellness-note + .wellness-note { margin-top: 6px; }
 
 .detail-backdrop { position: fixed; inset: 0; z-index: 60; display: flex; align-items: flex-end; background: rgba(22, 18, 16, .6); }
 .detail-panel { display: flex; flex-direction: column; width: 100%; max-height: min(92dvh, 900px); overflow: hidden; background: white; border-radius: 16px 16px 0 0; box-shadow: 0 20px 70px #0003; }
@@ -171,7 +175,6 @@ h2 { font-size: clamp(2.65rem, 8vw, 5rem); font-weight: 400; line-height: 1.07; 
 .treatment-copy ul { list-style: disc; }
 .treatment-copy ol { list-style: decimal; }
 .treatment-copy li + li { margin-top: 8px; }
-.treatment-cta { margin-top: 30px; }
 
 @media (min-width: 640px) {
   .site-shell { width: min(100% - 64px, 1260px); }

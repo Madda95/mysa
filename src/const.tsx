@@ -5,6 +5,7 @@ export const SITE_URL = "https://mysamassaggi.it";
 export const contatti = {
   telefono: "+39 339 2935151",
   telefonoHref: "tel:+393392935151",
+  ricevimento: "Si riceve su appuntamento.",
   email: "info@mysamassaggi.it",
   via: "Via Rima, 21",
   cap: "34077",
@@ -14,6 +15,11 @@ export const contatti = {
   mapsUrl:
     "https://www.google.com/maps/search/?api=1&query=Mysa+Massaggi+Via+Rima+21+Ronchi+dei+Legionari",
 };
+
+/** WhatsApp chat link with Susanna, optionally with a pre-filled message. */
+export function whatsappHref(messaggio = "Ciao Susanna! Ho visto il sito di Mysa e vorrei qualche informazione sui tuoi massaggi. Quando avresti disponibilità per un appuntamento? Grazie!") {
+  return `https://wa.me/393392935151?text=${encodeURIComponent(messaggio)}`;
+}
 
 export const DISCLAIMER_BENESSERE =
   "I trattamenti sono finalizzati al benessere della persona e non sostituiscono visite, diagnosi o terapie mediche.";
